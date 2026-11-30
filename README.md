@@ -9,9 +9,10 @@
 | `masilia/ibexa-ai` | 2.3 | bundle, routes, `encryption_key` setting |
 | `masilia/ibexa-ai-editor` | 0.2 | bundle, routes |
 | `masilia/ibexa-ai-craft` | 2.2 | bundle |
-| `masilia/ibexa-blocks` | 0.5 | bundle, routes (loaded before Ibexa's), settings skeleton |
+| `masilia/ibexa-blocks` | 0.12 | bundle, routes (loaded before Ibexa's), settings skeleton; the layout's `modals` block is empty (the design fills it) |
 | `masilia/ibexa-icons` | 0.1 | bundle, routes |
 | `masilia/ibexa-mailer` | 0.1 | bundle, routes, `fallback_dsn` and `encryption_key` settings |
+| `masilia/ibexa-newsletter` | 1.0 | bundle, public and admin routes, settings skeleton (`enabled`, consent, `mail_tokens`, sending, webhook secret) |
 | `masilia/editorial-toolbox` | 0.3 | bundle, routes (`/api`), settings |
 
 ## Use them

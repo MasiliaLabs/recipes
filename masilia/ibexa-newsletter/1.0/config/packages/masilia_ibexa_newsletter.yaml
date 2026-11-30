@@ -1,0 +1,36 @@
+masilia_ibexa_newsletter:
+    # What changes from one site to the next goes under `system`: a siteaccess, the group of a site (`<identifier>_group` for a site of
+    # masilia/ibexa-sites) or `default`; a site that does not say a setting leaves it to its group, then to `default`.
+    system:
+        default:
+            # The routes answer 404 on a site that does not turn the newsletter on.
+            enabled: false
+            # The mails are sent from it (the address of the site in the registry of the sites comes first).
+            # from_address: news@example.org
+            subject: 'Confirm your subscription'
+            list_name: 'our newsletter'
+            # What a visitor is told when they subscribe: kept as the proof of their consent. Change the version when the text changes.
+            # consent_text: 'I agree to receive the newsletter of Acme'
+            # consent_version: '1'
+            # Openings and clicks may be counted, for the campaigns that ask for it: turn it on only when the people are told.
+            # tracking: false
+            # needs symfony/rate-limiter
+            # rate_limit:
+            #     subscribe: { limit: 5, interval: '1 minute' }
+            # The look of the mails, the pages and the subscribe window of this site, one value at a time. To change a template
+            # altogether, write it at the same path in templates/themes/<design>/ instead (see the README).
+            # mail_tokens:
+            #     primary: '#1f4e79'
+            #     primary_contrast: '#ffffff'
+            #     text: '#1f2937'
+            #     muted: '#6b7280'
+            #     background: '#f3f4f6'
+            #     surface: '#ffffff'
+            #     link: '#1f4e79'
+            #     font_family: 'Inter, Arial, sans-serif'
+            #     radius: 8
+            #     logo_url: 'https://example.org/logo.png'
+    # How a campaign goes out (the same for every site).
+    # sending: { batch_size: 50, messages_per_minute: 120, max_attempts: 3, confirm_above: 1000 }
+    # Bounces and complaints from your mail provider: off until a secret is set in the environment.
+    # deliverability: { webhook_secret: '%env(default::NEWSLETTER_WEBHOOK_SECRET)%', soft_bounce_limit: 3, soft_bounce_days: 30 }
