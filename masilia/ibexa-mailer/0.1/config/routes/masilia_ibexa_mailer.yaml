@@ -1,0 +1,2 @@
+masilia_ibexa_mailer:
+    resource: '@MasiliaIbexaMailerBundle/Resources/config/routes.yaml'

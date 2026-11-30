@@ -1,0 +1,19 @@
+<bg=blue;fg=white>  masilia/ibexa-mailer  </>
+
+  * Make Symfony Mailer ask the admin for its transport, in <comment>config/packages/mailer.yaml</>:
+      <info>framework:
+          mailer:
+              dsn: 'masilia://default'</>
+    The DSN it had (<comment>MAILER_DSN</>) stays the fallback, read by <comment>masilia_ibexa_mailer.fallback_dsn</>: nothing to change in the environment.
+  * Set <comment>MAILER_ENCRYPTION_KEY</> in <comment>.env.local</> (it encrypts the passwords and API keys saved in the admin):
+      <info>php -r 'echo base64_encode(random_bytes(32));'</>
+  * Create the table:  <info>php bin/console doctrine:migrations:migrate</>
+  * Build the admin (it needs <comment>masilia/ibexa-admin-kit</> and its bundle):
+      <info>yarn ibexa-generate-tsconfig</>
+      <info>php bin/console bazinga:js-translation:dump public/assets --merge-domains</>
+      <info>php bin/console ibexa:encore:compile</>
+  * Give a role the policies <comment>masilia_mailer / view</> and <comment>masilia_mailer / manage</>.
+  * Install the bridge of the provider you will use, for example <info>composer require symfony/brevo-mailer</> (the page lists them all).
+  * See which transport each site uses:  <info>php bin/console masilia:mailer:status</>
+    and send a test mail:  <info>php bin/console masilia:mailer:test me@example.com --site=<site></>
+  * With masilia/ibexa-ai, ask the assistant which transport each site uses, or to send a test mail.

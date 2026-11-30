@@ -1,0 +1,7 @@
+masilia_ibexa_mailer:
+    # The DSN used when no transport is saved in the admin for a site or for the default scope, or when the saved ones cannot be used.
+    fallback_dsn: '%env(MAILER_DSN)%'
+    # Encrypts the passwords and API keys of the transports stored in the database: base64 of 32 random bytes.
+    # php -r 'echo base64_encode(random_bytes(32));'   then put it in MAILER_ENCRYPTION_KEY (.env.local)
+    # When it is empty the key comes from APP_SECRET: changing APP_SECRET makes stored secrets unreadable.
+    encryption_key: '%env(default::MAILER_ENCRYPTION_KEY)%'
