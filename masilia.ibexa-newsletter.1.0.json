@@ -1,0 +1,102 @@
+{
+    "manifests": {
+        "masilia/ibexa-newsletter": {
+            "manifest": {
+                "bundles": {
+                    "Masilia\\Bundle\\IbexaNewsletter\\MasiliaIbexaNewsletterBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "<bg=blue;fg=white>  masilia/ibexa-newsletter  </>",
+                    "",
+                    "  * Create the tables:  <info>php bin/console doctrine:migrations:migrate</>",
+                    "    (a project that comes from masilia/ibexa-blocks 0.9 keeps its subscribers: the table is renamed, see UPGRADE.md of the package)",
+                    "  * Turn it on for a site in <comment>config/packages/masilia_ibexa_newsletter.yaml</> (<comment>enabled: true</>, a sender, a consent text), and publish the assets of the subscribe window:",
+                    "      <info>php bin/console assets:install</>",
+                    "  * Show the subscribe window: add a <comment>modals</> block to the <comment>layout.twig</> of the design (masilia/ibexa-blocks leaves it empty):",
+                    "      <info>{% block modals %}{% include \"@ibexadesign/modals/subscribe-popup.twig\" ignore missing %}{% endblock %}</>",
+                    "    then give any button <comment>data-masilia-newsletter-open</>. The package ships a default window, the mails and the pages; to change the colours of a site set its <comment>mail_tokens</>, to replace a template write the same path in <comment>templates/themes/<design>/</>.",
+                    "  * Sending: route the messages to a worker in <comment>config/packages/messenger.yaml</> (without a transport a campaign is sent inside the request, with a warning in the log):",
+                    "      <info>routing:",
+                    "          'Masilia\\IbexaNewsletter\\Campaign\\Message\\SendCampaign': async",
+                    "          'Masilia\\IbexaNewsletter\\Campaign\\Message\\SendBatch': async</>",
+                    "    and keep <info>php bin/console messenger:consume async</> alive. Two cron lines (scheduled campaigns, old unconfirmed addresses):",
+                    "      <info>* * * * *  php bin/console masilia:newsletter:send-due",
+                    "      0 3 * * *  php bin/console masilia:newsletter:purge-pending --days=30</>",
+                    "  * Bounces and complaints: set <comment>NEWSLETTER_WEBHOOK_SECRET</> in <comment>.env.local</>, then point your mail provider at <comment>/newsletter/webhook/{generic,postmark,mailgun,brevo}</>.",
+                    "  * Build the admin (it needs <comment>masilia/ibexa-admin-kit</> and its bundle):",
+                    "      <info>yarn ibexa-generate-tsconfig</> then <info>php bin/console ibexa:encore:compile</>",
+                    "  * Give a role the policies of <comment>masilia_newsletter</> (view_subscribers, manage_subscribers, export_subscribers, send), limited to the siteaccesses it handles.",
+                    ""
+                ]
+            },
+            "files": {
+                "config/packages/masilia_ibexa_newsletter.yaml": {
+                    "contents": [
+                        "masilia_ibexa_newsletter:",
+                        "    # What changes from one site to the next goes under `system`: a siteaccess, the group of a site (`<identifier>_group` for a site of",
+                        "    # masilia/ibexa-sites) or `default`; a site that does not say a setting leaves it to its group, then to `default`.",
+                        "    system:",
+                        "        default:",
+                        "            # The routes answer 404 on a site that does not turn the newsletter on.",
+                        "            enabled: false",
+                        "            # The mails are sent from it (the address of the site in the registry of the sites comes first).",
+                        "            # from_address: news@example.org",
+                        "            subject: 'Confirm your subscription'",
+                        "            list_name: 'our newsletter'",
+                        "            # What a visitor is told when they subscribe: kept as the proof of their consent. Change the version when the text changes.",
+                        "            # consent_text: 'I agree to receive the newsletter of Acme'",
+                        "            # consent_version: '1'",
+                        "            # Openings and clicks may be counted, for the campaigns that ask for it: turn it on only when the people are told.",
+                        "            # tracking: false",
+                        "            # needs symfony/rate-limiter",
+                        "            # rate_limit:",
+                        "            #     subscribe: { limit: 5, interval: '1 minute' }",
+                        "            # The look of the mails, the pages and the subscribe window of this site, one value at a time. To change a template",
+                        "            # altogether, write it at the same path in templates/themes/<design>/ instead (see the README).",
+                        "            # mail_tokens:",
+                        "            #     primary: '#1f4e79'",
+                        "            #     primary_contrast: '#ffffff'",
+                        "            #     text: '#1f2937'",
+                        "            #     muted: '#6b7280'",
+                        "            #     background: '#f3f4f6'",
+                        "            #     surface: '#ffffff'",
+                        "            #     link: '#1f4e79'",
+                        "            #     font_family: 'Inter, Arial, sans-serif'",
+                        "            #     radius: 8",
+                        "            #     logo_url: 'https://example.org/logo.png'",
+                        "    # How a campaign goes out (the same for every site).",
+                        "    # sending: { batch_size: 50, messages_per_minute: 120, max_attempts: 3, confirm_above: 1000 }",
+                        "    # Bounces and complaints from your mail provider: off until a secret is set in the environment.",
+                        "    # deliverability: { webhook_secret: '%env(default::NEWSLETTER_WEBHOOK_SECRET)%', soft_bounce_limit: 3, soft_bounce_days: 30 }",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/masilia_ibexa_newsletter.yaml": {
+                    "contents": [
+                        "# The public routes: subscribe (POST /api/subscribe), confirm, unsubscribe, the pixel and the links of a measured campaign, the webhooks.",
+                        "masilia_ibexa_newsletter:",
+                        "    resource: '@MasiliaIbexaNewsletterBundle/Resources/config/routing.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/masilia_ibexa_newsletter_admin.yaml": {
+                    "contents": [
+                        "# The JSON API of the admin page (Admin > Newsletter): answered on the siteaccesses of the admin only.",
+                        "masilia_ibexa_newsletter_admin:",
+                        "    resource: '@MasiliaIbexaNewsletterBundle/Resources/config/routing_admin.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "5f5fbcd5966c76be49c45fd477cb4c7c099954bf"
+        }
+    }
+}
