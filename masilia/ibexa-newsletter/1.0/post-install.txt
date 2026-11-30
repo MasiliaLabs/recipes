@@ -1,0 +1,20 @@
+<bg=blue;fg=white>  masilia/ibexa-newsletter  </>
+
+  * Create the tables:  <info>php bin/console doctrine:migrations:migrate</>
+    (a project that comes from masilia/ibexa-blocks 0.9 keeps its subscribers: the table is renamed, see UPGRADE.md of the package)
+  * Turn it on for a site in <comment>config/packages/masilia_ibexa_newsletter.yaml</> (<comment>enabled: true</>, a sender, a consent text), and publish the assets of the subscribe window:
+      <info>php bin/console assets:install</>
+  * Show the subscribe window: add a <comment>modals</> block to the <comment>layout.twig</> of the design (masilia/ibexa-blocks leaves it empty):
+      <info>{% block modals %}{% include "@ibexadesign/modals/subscribe-popup.twig" ignore missing %}{% endblock %}</>
+    then give any button <comment>data-masilia-newsletter-open</>. The package ships a default window, the mails and the pages; to change the colours of a site set its <comment>mail_tokens</>, to replace a template write the same path in <comment>templates/themes/<design>/</>.
+  * Sending: route the messages to a worker in <comment>config/packages/messenger.yaml</> (without a transport a campaign is sent inside the request, with a warning in the log):
+      <info>routing:
+          'Masilia\IbexaNewsletter\Campaign\Message\SendCampaign': async
+          'Masilia\IbexaNewsletter\Campaign\Message\SendBatch': async</>
+    and keep <info>php bin/console messenger:consume async</> alive. Two cron lines (scheduled campaigns, old unconfirmed addresses):
+      <info>* * * * *  php bin/console masilia:newsletter:send-due
+      0 3 * * *  php bin/console masilia:newsletter:purge-pending --days=30</>
+  * Bounces and complaints: set <comment>NEWSLETTER_WEBHOOK_SECRET</> in <comment>.env.local</>, then point your mail provider at <comment>/newsletter/webhook/{generic,postmark,mailgun,brevo}</>.
+  * Build the admin (it needs <comment>masilia/ibexa-admin-kit</> and its bundle):
+      <info>yarn ibexa-generate-tsconfig</> then <info>php bin/console ibexa:encore:compile</>
+  * Give a role the policies of <comment>masilia_newsletter</> (view_subscribers, manage_subscribers, export_subscribers, send), limited to the siteaccesses it handles.

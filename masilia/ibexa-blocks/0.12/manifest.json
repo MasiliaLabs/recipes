@@ -1,0 +1,11 @@
+{
+    "bundles": {
+        "Masilia\\Bundle\\IbexaBlocks\\MasiliaIbexaBlocksBundle": [
+            "all"
+        ]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/",
+        "assets/": "assets/"
+    }
+}

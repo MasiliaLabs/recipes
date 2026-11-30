@@ -1,0 +1,3 @@
+# The public routes: subscribe (POST /api/subscribe), confirm, unsubscribe, the pixel and the links of a measured campaign, the webhooks.
+masilia_ibexa_newsletter:
+    resource: '@MasiliaIbexaNewsletterBundle/Resources/config/routing.yaml'
