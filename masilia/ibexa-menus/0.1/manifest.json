@@ -1,0 +1,10 @@
+{
+    "bundles": {
+        "Masilia\\Bundle\\IbexaMenus\\MasiliaIbexaMenusBundle": [
+            "all"
+        ]
+    },
+    "copy-from-recipe": {
+        "config/": "%CONFIG_DIR%/"
+    }
+}
