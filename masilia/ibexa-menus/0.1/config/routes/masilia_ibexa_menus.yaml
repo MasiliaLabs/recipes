@@ -1,0 +1,2 @@
+masilia_ibexa_menus:
+    resource: '@MasiliaIbexaMenusBundle/Resources/config/routes.yaml'

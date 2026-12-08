@@ -1,0 +1,9 @@
+# The menus of the sites: masilia/ibexa-menus. The value of a type is a label, or a translation key of the domain masilia_ibexa_menus.
+masilia_ibexa_menus:
+    system:
+        default:
+            menu_types:
+                main: menu.type.main
+                footer: menu.type.footer
+            # Seconds a built menu is cached (Ibexa empties it earlier when a content changes; 0: no cache)
+            cache_ttl: 86400
