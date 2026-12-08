@@ -1,0 +1,60 @@
+{
+    "manifests": {
+        "masilia/ibexa-menus": {
+            "manifest": {
+                "bundles": {
+                    "Masilia\\Bundle\\IbexaMenus\\MasiliaIbexaMenusBundle": [
+                        "all"
+                    ]
+                },
+                "copy-from-recipe": {
+                    "config/": "%CONFIG_DIR%/"
+                },
+                "post-install-output": [
+                    "<bg=blue;fg=white>  masilia/ibexa-menus  </>",
+                    "",
+                    "  * Create the tables (or update the ones of <comment>novactive/ezmenumanagerbundle</>, see UPGRADE.md):  <info>php bin/console doctrine:migrations:migrate</>",
+                    "  * Clear the caches (Ibexa 5: <comment>cache:clear</> does not empty the persistence cache):",
+                    "      <info>php bin/console cache:clear</>",
+                    "      <info>php bin/console cache:pool:clear cache.redis</>",
+                    "  * Build the admin (it needs <comment>masilia/ibexa-admin-kit</> and its bundle, and the tree component of the menus):",
+                    "      <info>yarn add @headless-tree/core@^1.8 @headless-tree/react@^1.8</>",
+                    "      <info>yarn ibexa-generate-tsconfig</>",
+                    "      <info>php bin/console bazinga:js-translation:dump public/assets --merge-domains</>",
+                    "      <info>php bin/console ibexa:encore:compile</>",
+                    "  * Give a role the policies <comment>masilia_menu / view</> and <comment>masilia_menu / manage</>.",
+                    "  * Set the types of menu of your sites in <comment>config/packages/masilia_ibexa_menus.yaml</>, then open Admin > Content > Menus.",
+                    "  * In a template: <info>{% set menu = masilia_menu('main') %}</info>. Check the data with <info>php bin/console masilia:menus:check</>.",
+                    "  * With masilia/ibexa-ai, ask the assistant to add, move or remove menu items.",
+                    ""
+                ]
+            },
+            "files": {
+                "config/packages/masilia_ibexa_menus.yaml": {
+                    "contents": [
+                        "# The menus of the sites: masilia/ibexa-menus. The value of a type is a label, or a translation key of the domain masilia_ibexa_menus.",
+                        "masilia_ibexa_menus:",
+                        "    system:",
+                        "        default:",
+                        "            menu_types:",
+                        "                main: menu.type.main",
+                        "                footer: menu.type.footer",
+                        "            # Seconds a built menu is cached (Ibexa empties it earlier when a content changes; 0: no cache)",
+                        "            cache_ttl: 86400",
+                        ""
+                    ],
+                    "executable": false
+                },
+                "config/routes/masilia_ibexa_menus.yaml": {
+                    "contents": [
+                        "masilia_ibexa_menus:",
+                        "    resource: '@MasiliaIbexaMenusBundle/Resources/config/routes.yaml'",
+                        ""
+                    ],
+                    "executable": false
+                }
+            },
+            "ref": "3a8ee3a088d6da68b6945060d2993e9447c4de8f"
+        }
+    }
+}
